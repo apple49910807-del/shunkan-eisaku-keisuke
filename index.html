@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-512.png">
 <meta name="robots" content="noindex,nofollow">
 <title>瞬間英作トレーニング</title>
 <style>
@@ -45,7 +47,7 @@ async function unlock(pw){
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
   window.__PRKEY=key;
   const html=new TextDecoder().decode(pt);
-  document.open(); document.write(html.replace(/<meta name="apple-mobile-web-app-status-bar-style"[^>]*>/g,'')+"<style>/*top-fix*/@media (display-mode: standalone),(max-width:760px){.top{position:sticky;top:0;z-index:20}}<\/style>"); document.close();
+  document.open(); document.write(html.replace(/<meta name="apple-mobile-web-app-status-bar-style"[^>]*>/g,'')+"<style>/*top-fix*/@media (display-mode: standalone),(max-width:760px){.top{position:sticky;top:0;z-index:20}}<\/style><link rel=\"apple-touch-icon\" href=\"apple-touch-icon.png\">"); document.close();
 }
 return unlock;
 })();
