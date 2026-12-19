@@ -42,7 +42,7 @@ async function unlock(pw){
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
   window.__PRKEY=key;
   const html=new TextDecoder().decode(pt);
-  document.open(); document.write(html); document.close();
+  document.open(); document.write(html.replace(/<meta name="apple-mobile-web-app-status-bar-style"[^>]*>/g,'')+"<style>/*top-fix*/@media (display-mode: standalone){.top{position:sticky;top:0;z-index:20}}<\/style>"); document.close();
 }
 return unlock;
 })();
